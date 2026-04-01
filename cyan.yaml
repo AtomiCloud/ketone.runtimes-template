@@ -1,0 +1,29 @@
+username: atomi
+name: runtimes
+description: AtomiCloud's runtimes
+project: https://github.com/AtomiCloud/ketone.runtimes-template
+source: https://github.com/AtomiCloud/ketone.runtimes-template
+email: ernest@atomi.cloud
+tags: ["atomi","csharp","bun","go"]
+readme: cyan/README.MD
+templates: []
+processors:
+  - cyan/default
+plugins: []
+resolvers: []
+commands:
+  - 'chmod +x scripts/*.sh 2>/dev/null || true'
+build:
+  registry: ${DOMAIN:-docker.io}/${GITHUB_REPO_REF:-atomi}
+  platforms:
+    - linux/amd64
+    - linux/arm64
+  images:
+    template:
+      image: runtimes
+      dockerfile: cyan/Dockerfile
+      context: ./cyan
+    blob:
+      image: 'runtimes-blob'
+      dockerfile: cyan/blob.Dockerfile
+      context: .
